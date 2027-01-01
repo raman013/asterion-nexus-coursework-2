@@ -137,32 +137,3 @@ All API requests and responses use JSON. Authentication is session-cookie based.
 | GET | `/api/audit` | Audit history (restricted roles) |
 | GET | `/health` | Basic deployment health check |
 
-## 7. Database model
-
-The SQLite schema is created in `nexus/db.py`. It includes `users`, `resources`, `resource_versions`, `resource_contributions`, `approvals`, `specialists`, `certifications`, `bookings`, `inspections`, `observations`, `inspection_amendments` and `audit_events`. Foreign keys, uniqueness rules, check constraints and indexes provide database-level integrity where applicable.
-
-## 8. Tests
-
-Run the automated API tests with:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## 9. Deployment notes
-
-The app can be deployed to a Python-compatible host such as Render. For a coursework demonstration, use a persistent disk or a host that provides persistent filesystem storage for `instance/nexus.db`; otherwise SQLite data can be lost when an ephemeral deployment is replaced. Set `SECRET_KEY` to a long random value and `COOKIE_SECURE=true` when running behind HTTPS. Use a production WSGI server, for example `gunicorn`, rather than Flask's development server:
-
-```bash
-pip install gunicorn
-gunicorn 'nexus:create_app()'
-```
-
-A free hosting plan may sleep or have storage limitations. Verify the host's current plan and persistent-disk options before choosing it. The local application is complete and testable without any hosting account.
-
-## 10. Known prototype boundaries
-
-- Authentication is implemented locally; corporate SSO and HR/project-system integrations are simulated rather than connected to live corporate services.
-- The client signature is a typed sign-off confirmation, not a legally verified digital-signature service.
-- Offline inspection creation and synchronisation are demonstrated with local browser storage and a client-generated unique identifier. A full encrypted offline database and advanced multi-user conflict-resolution workflow are outside this prototype.
-- The application uses demonstration project and client data. Production deployment would require additional privacy, security, backup, monitoring and access-control work.
